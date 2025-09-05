@@ -36,13 +36,8 @@ public:
 		}
 	}
 	void transferTo(double amount, Client& recipient) {
-		if (amount <= balance) {
-			balance -= amount;
-			recipient.deposit(amount);
-		}
-		else {
-			cout << "amount exceeded balance" << endl;
-		}
+		withdraw(amount);
+		recipient.deposit(amount);
 	}
 
 	void checkBalance() {
