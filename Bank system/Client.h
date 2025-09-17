@@ -1,5 +1,7 @@
 #pragma once
 #include "Person.h"
+#include<vector>
+#include<iterator>
 class Client: public Person
 {
 private:
@@ -50,4 +52,7 @@ public:
 		cout << "\n===============\n" << endl;
 	}
 };
+
+static vector<Client> allClients;
+static vector<Client>::iterator cIt;
 
