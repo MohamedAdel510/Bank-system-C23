@@ -3,40 +3,68 @@
 #include "FilesHelper.h"
 class FileManager : public DataSourceInterface
 {
-	void addClient(Client obj) {
+public:
+	static void addClient(Client obj) {
 		FilesHelper::saveClient(obj);
 	}
 
-	void AddEmployee(Employee obj) {
+	static void addEmployee(Employee obj) {
 		FilesHelper::saveEmployee(obj);
 	}
 
-	void addAdmin(Admin obj) {
+	static void addAdmin(Admin obj) {
 		FilesHelper::saveAdmin(obj);
 	}
 
-	void getAllClients() {
+	static void getAllClients() {
 		FilesHelper::getAllClients();
 	}
 
-	void getAllEmployees() {
+	static void getAllEmployees() {
 		FilesHelper::getAllEmployees();
 	}
 
-	void getAllAdmins() {
+	static void getAllAdmins() {
 		FilesHelper::getAllAdmins();
 	}
 	
-	void removeAllClients() {
+	static void removeAllClients() {
 		FilesHelper::clearFile(C_FILE_PATH, CID_FILE_PATH);
 	}
 
-	void removeAllEmployees() {
+	static void removeAllEmployees() {
 		FilesHelper::clearFile(E_FILE_PATH, EID_FILE_PATH);
 	}
 
-	void removeAllAdmins() {
+	static void removeAllAdmins() {
 		FilesHelper::clearFile(A_FILE_PATH, EID_FILE_PATH);
 	}
+
+
+	static void getAllData() {
+		getAllClients();
+		getAllEmployees();
+		getAllAdmins();
+	}
+
+	static void updateClients() {
+		removeAllClients();
+		for (cIt = allClients.begin(); cIt != allClients.end(); cIt++) {
+			addClient(*cIt);
+		}
+	}
+	static void updateEmployees() {
+		removeAllEmployees();
+		for (eIt = allEmployees.begin(); eIt != allEmployees.end(); eIt++) {
+			addEmployee(*eIt);
+		}
+	}
+	static void updateAdmins() {
+		removeAllAdmins();
+		for (aIt = allAdmins.begin(); aIt != allAdmins.end(); aIt++) {
+			addAdmin(*aIt);
+		}
+	}
+
 };
 

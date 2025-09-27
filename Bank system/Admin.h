@@ -20,12 +20,13 @@ public:
 		for (eIt = allEmployees.begin(); eIt != allEmployees.end(); eIt++) {
 			if (eIt->getId() == id) return eIt._Ptr;
 		}
+		return nullptr;
 	}
 
-	void editEmployee(int id, string name, string password, double salary) {
-		searchEmployee(id)->setName(name);
-		searchEmployee(id)->setPassword(password);
-		searchEmployee(id)->setSalary(salary);
+	void editEmployee(Employee* emp, string name, string password, double salary) {
+		emp->setName(name);
+		emp->setPassword(password);
+		emp->setSalary(salary);
 	}
 	
 	void listEmployee() {

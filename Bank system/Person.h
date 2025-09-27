@@ -43,6 +43,7 @@ public:
 		if (Validation::validateName(name)) {
 			this->name = name;
 		}
+		
 	}
 
 	void setPassword(string password) {

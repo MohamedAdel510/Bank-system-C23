@@ -38,9 +38,10 @@ public:
 	}
 	
 	Client* searchClient(int id) {
-		for (cIt = allClients.begin(); cIt != allClients.end(); cIt) {
+		for (cIt = allClients.begin(); cIt != allClients.end(); cIt++) {
 			if (cIt->getId() == id) return cIt._Ptr;
 		}
+		return nullptr;
 	}
 
 	void listClient() {
@@ -49,10 +50,11 @@ public:
 		}
 	}
 
-	void editClient(int id, string name, string password, double balance) {
-		searchClient(id)->setName(name);
-		searchClient(id)->setPassword(password);
-		searchClient(id)->setBalance(balance);
+	void editClient(Client* client, string name, string password, double balance) {
+		//Client* client = searchClient(id);
+		client->setName(name);
+		client->setPassword(password);
+		client->setBalance(balance);
 	}
 
 };

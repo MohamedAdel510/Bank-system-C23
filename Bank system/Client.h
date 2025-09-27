@@ -27,23 +27,43 @@ public:
 	void deposit(double amount) {
 		if (amount > 0) {
 			balance += amount;
+			cout << "Success deposit" << endl;
+		}
+		else {
+			cout << "minmum amount is 1EGY" << endl;
 		}
 	}
 	void withdraw(double amount) {
 		if (amount <= balance) {
 			balance -= amount;
+			cout << "Success withdraw" << endl;
 		}
 		else {
-			cout << "amount exceeded balance" << endl;;
+			cout << "Amount exceeded balance" << endl;
 		}
 	}
 	void transferTo(double amount, Client& recipient) {
-		withdraw(amount);
-		recipient.deposit(amount);
+		// withdrow
+		if (amount <= balance) {
+			balance -= amount;
+			//deposit for  recipient
+			if (amount > 0) {
+				recipient.balance += amount;
+				cout << "Success transfer" << endl;
+			}
+			else {
+				cout << "Minmum amount is 1EGY" << endl;
+			}
+		}
+		else {
+			cout << "Amount exceeded balance" << endl;
+		}
+		
+
 	}
 
 	void checkBalance() {
-		cout << getBalance() << endl;
+		cout << "Balance: " << getBalance() << endl;
 	}
 
 	void display() {
@@ -53,6 +73,6 @@ public:
 	}
 };
 
-static vector<Client> allClients;
+static vector<Client> allClients; 
 static vector<Client>::iterator cIt;
 

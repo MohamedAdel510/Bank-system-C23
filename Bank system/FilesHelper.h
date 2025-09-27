@@ -1,5 +1,4 @@
 #pragma once
-#include"Admin.h"
 #include<fstream>
 #include"parser.h"
 
@@ -21,6 +20,8 @@ private:
 		file << id;
 		file.close();
 	}
+public:
+
 	static int getLastId(string fileName) {
 		fstream file;
 		file.open(fileName, ios::in);
@@ -29,7 +30,6 @@ private:
 		file.close();
 		return id;
 	}
-public:
 
 	static void saveClient(Client c) {
 		// id/name/pass/balance
@@ -38,23 +38,26 @@ public:
 		file.open(C_FILE_PATH, ios::app);
 		file << c.getId() << '/' << c.getName() << '/' << c.getPassword() << '/' << c.getBalance() << endl;
 		file.close();
-		//savLastId(CID_FILE_PATH, id + 1);
+		//int lastId = c.getId();
+		savLastId(CID_FILE_PATH, c.getId());
 	}
+
 	static void saveEmployee(Employee emp) {
 		fstream file;
 		//int id = getLastId(EID_FILE_PATH);
 		file.open(E_FILE_PATH, ios::app);
 		file << emp.getId() << '/' << emp.getName()<< '/' << emp.getPassword() << '/' << emp.getSalary() << endl;
 		file.close();
-		//savLastId(EID_FILE_PATH, id + 1);
+		savLastId(EID_FILE_PATH, emp.getId());
 	}
+
 	static void saveAdmin(Admin admin) {
 		fstream file;
 		//int id = getLastId(AID_FILE_PATH);
 		file.open(A_FILE_PATH, ios::app);
 		file << admin.getId() << '/' << admin.getName() << '/' << admin.getPassword() << '/' << admin.getSalary() << endl;
 		file.close();
-		//savLastId(AID_FILE_PATH, id + 1);
+		savLastId(AID_FILE_PATH, admin.getId());
 	}
 
 	static void getAllClients() {
@@ -88,6 +91,7 @@ public:
 		file.open(fileName, ios::out);
 		file.close();
 		file.open(LastIdFile, ios::out);
+		file << 0;
 		file.close();
 	}
 };
